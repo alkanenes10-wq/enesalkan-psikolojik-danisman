@@ -95,7 +95,7 @@
 
   function grafikAlani() {
     var sol = W * (dar ? 0.07 : 0.14), sag = W * (dar ? 0.93 : 0.86);
-    var ust = H * (dar ? 0.62 : 0.54), alt = H * (dar ? 0.84 : 0.88);
+    var ust = H * (dar ? 0.62 : 0.58), alt = H * (dar ? 0.84 : 0.88);
     return { sol: sol, gen: sag - sol, ust: ust, yuk: alt - ust };
   }
 
@@ -229,17 +229,83 @@
       }
     }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+    cizOgrenci(sinirla((sy - D.bas) / D.yol, 0, 1) * 3, t, kar);
     girisYazilari(sy, D);
+  }
+
+  /* Çöp adam öğrenci: çökkün oturuyor → grafiğe bakıyor → yükselen çizgide yürüyor → kollar havada.
+     Eklem konumları ayak tabanına göre, boy = 1 birim (y yukarı doğru eksi). */
+  var POZ = [
+    { // 0: yerde çökkün oturuyor, sırtı kambur, başı dizlerinde, kolları bacaklarına sarılı
+      bas: [0.2, -0.38], boyun: [0.09, -0.45], sirt: [-0.03, -0.27], kalca: [-0.07, -0.06],
+      sDirsek: [0.17, -0.22], sEl: [0.29, -0.2], gDirsek: [0.14, -0.2], gEl: [0.27, -0.17],
+      sDiz: [0.22, -0.32], sAyak: [0.32, 0], gDiz: [0.19, -0.3], gAyak: [0.29, 0] },
+    { // 1: oturuyor, sırtı dik, başı kalkık, eli çenesinde (düşünüyor)
+      bas: [0.05, -0.66], boyun: [0, -0.54], sirt: [-0.05, -0.3], kalca: [-0.06, -0.06],
+      sDirsek: [0.17, -0.34], sEl: [0.11, -0.58], gDirsek: [0.1, -0.24], gEl: [0.23, -0.23],
+      sDiz: [0.19, -0.31], sAyak: [0.31, 0], gDiz: [0.16, -0.28], gAyak: [0.28, 0] },
+    { // 2: ayakta, öne doğru yürüyor
+      bas: [0.07, -0.88], boyun: [0.04, -0.76], sirt: [0.02, -0.59], kalca: [0, -0.42],
+      sDirsek: [0.12, -0.6], sEl: [0.2, -0.48], gDirsek: [-0.08, -0.6], gEl: [-0.12, -0.46],
+      sDiz: [0.1, -0.22], sAyak: [0.16, 0], gDiz: [-0.05, -0.2], gAyak: [-0.14, 0] },
+    { // 3: dimdik, kollar havada
+      bas: [0, -0.9], boyun: [0, -0.76], sirt: [0, -0.59], kalca: [0, -0.42],
+      sDirsek: [0.15, -0.9], sEl: [0.24, -1.05], gDirsek: [-0.15, -0.9], gEl: [-0.24, -1.05],
+      sDiz: [0.04, -0.21], sAyak: [0.09, 0], gDiz: [-0.04, -0.21], gAyak: [-0.09, 0] }
+  ];
+  var EKLEM = ["bas", "boyun", "sirt", "kalca", "sDirsek", "sEl", "gDirsek", "gEl", "sDiz", "sAyak", "gDiz", "gAyak"];
+  function ogrenciYeri(k) { // her sahnede ayakların bastığı nokta
+    var a = grafikAlani();
+    if (k === 0) return [a.sol + a.gen * 0.06, H * (dar ? 0.84 : 0.88)];
+    if (k === 1) return [a.sol + a.gen * 0.06, a.ust + a.yuk * (1 - veri(DUZ, 0.06))];
+    if (k === 2) return [a.sol + a.gen * 0.6, a.ust + a.yuk * (1 - veri(YUKSELEN, 0.6))];
+    return [W / 2, H * (dar ? 0.93 : 0.95)];
+  }
+  function cizOgrenci(s, t, gorunurluk) {
+    if (gorunurluk < 0.02) return;
+    var k = Math.min(Math.floor(s), 2), f = yumusak(sinirla((sinirla(s - k, 0, 1) - 0.2) / 0.6, 0, 1));
+    var P = POZ[k], Q = POZ[k + 1], y1 = ogrenciYeri(k), y2 = ogrenciYeri(k + 1);
+    var ox = y1[0] + (y2[0] - y1[0]) * f, oy = y1[1] + (y2[1] - y1[1]) * f;
+    var boy = Math.min(H * (dar ? 0.12 : 0.15), 120);
+    // yürürken hafif adım salınımı (yalnızca 2. sahne civarında)
+    var yuru = azHareket ? 0 : Math.max(0, 1 - Math.abs(s - 2) * 1.6) * Math.sin(t * 6);
+    var J = {};
+    EKLEM.forEach(function (e) {
+      var x = P[e][0] + (Q[e][0] - P[e][0]) * f, y = P[e][1] + (Q[e][1] - P[e][1]) * f;
+      if (e === "sAyak" || e === "sDiz") x += yuru * (e === "sAyak" ? 0.08 : 0.04);
+      if (e === "gAyak" || e === "gDiz") x -= yuru * (e === "gAyak" ? 0.08 : 0.04);
+      if (e === "sEl") x -= yuru * 0.05; if (e === "gEl") x += yuru * 0.05;
+      if (e === "bas" || e === "boyun") y += Math.abs(yuru) * 0.015;
+      J[e] = [ox + x * boy, oy + y * boy];
+    });
+    ctx.save();
+    ctx.globalAlpha = gorunurluk;
+    ctx.strokeStyle = "#ffffff"; ctx.fillStyle = "#ffffff";
+    ctx.lineWidth = Math.max(2.5, boy * 0.035); ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.shadowColor = "rgba(127,166,255,.9)"; ctx.shadowBlur = 14;
+    function cizgi(a, b, c) { ctx.beginPath(); ctx.moveTo(J[a][0], J[a][1]); ctx.lineTo(J[b][0], J[b][1]); if (c) ctx.lineTo(J[c][0], J[c][1]); ctx.stroke(); }
+    // sırt: kalçadan boyuna yumuşak bir eğri (çökkünken kambur)
+    ctx.beginPath(); ctx.moveTo(J.kalca[0], J.kalca[1]);
+    ctx.quadraticCurveTo(2 * J.sirt[0] - (J.kalca[0] + J.boyun[0]) / 2, 2 * J.sirt[1] - (J.kalca[1] + J.boyun[1]) / 2, J.boyun[0], J.boyun[1]); ctx.stroke();
+    cizgi("boyun", "sDirsek", "sEl"); cizgi("boyun", "gDirsek", "gEl");
+    cizgi("kalca", "sDiz", "sAyak"); cizgi("kalca", "gDiz", "gAyak");
+    ctx.beginPath(); ctx.arc(J.bas[0], J.bas[1], boy * 0.1, 0, 6.283); ctx.stroke();
+    // ayağının altında kısa, soluk bir zemin çizgisi (grafik yokken havada durmasın)
+    ctx.globalAlpha = gorunurluk * 0.35;
+    ctx.shadowBlur = 0; ctx.lineWidth = Math.max(1.5, boy * 0.02);
+    ctx.beginPath(); ctx.moveTo(ox - boy * 0.3, oy + 2); ctx.lineTo(ox + boy * 0.45, oy + 2); ctx.stroke();
+    ctx.restore();
   }
 
   function girisYazilari(sy, D) {
     var ilerleme = sinirla((sy - D.bas) / D.yol, 0, 1), s = ilerleme * 3;
     yazilar.forEach(function (el, i) {
       var fark = s - i;
-      var g = i === 3 ? sinirla(1 - (-fark) * 2.4, 0, 1) : sinirla(1 - Math.abs(fark) * 2.4, 0, 1);
-      if (i === 0 && s < 0.05) g = 1;
+      // sahnenin ortasında geniş bir aralıkta yazı tamamen net ve opak kalır
+      var uzak = i === 3 ? Math.max(0, -fark) : (i === 0 ? Math.max(0, fark) : Math.abs(fark));
+      var g = sinirla(1 - (uzak - 0.2) * 3.2, 0, 1);
       el.style.opacity = g.toFixed(3);
-      el.style.filter = "blur(" + ((1 - g) * 8).toFixed(1) + "px)";
+      el.style.filter = g > 0.995 ? "none" : "blur(" + ((1 - g) * 5).toFixed(1) + "px)";
       var kay = (fark > 0 ? -1 : 1) * (1 - g) * 30;
       el.style.transform = el.classList.contains("son") ? "translateY(calc(-50% + " + kay.toFixed(1) + "px))" : "translateY(" + kay.toFixed(1) + "px)";
       el.classList.toggle("gorunur", g > 0.6);
