@@ -7,6 +7,12 @@ body.ana { overflow-x: clip; }
     radial-gradient(120% 80% at 50% 110%, rgba(61, 111, 217, .28), transparent 60%),
     radial-gradient(90% 70% at 50% -10%, rgba(27, 47, 94, .9), transparent 70%),
     #050a19; }
+/* Sayfa renkleri: beyaz yerine mavinin açık tonları; geçiş sahneleri açık mavi ya da lacivert */
+:root { --akis-zemin: #f2f6fe; --akis-zemin-2: #e4edfc; --bant-acik-1: #e1ebfc; --bant-acik-2: #c9dbf8; --bant-koyu-1: #0b1736; --bant-koyu-2: #1b2f5e; }
+@media (prefers-color-scheme: dark) {
+  :root { --akis-zemin: #0b1020; --akis-zemin-2: #111a33; --bant-acik-1: #121c38; --bant-acik-2: #1a2850; --bant-koyu-1: #050a19; --bant-koyu-2: #0d1a3d; }
+}
+
 /* Tüm sitede süren parçacık katmanı ve açılışın karanlık zemini (JS varken) */
 .parcacik { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; display: none; }
 .karanlik { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: none;
@@ -15,12 +21,13 @@ body.ana { overflow-x: clip; }
     radial-gradient(90% 70% at 50% -10%, rgba(27, 47, 94, .9), transparent 70%),
     #050a19; }
 html.js .parcacik, html.js .karanlik { display: block; }
-html.js:has(body.ana) { background: var(--kart); }
+html.js:has(body.ana) { background: var(--akis-zemin); }
 html.js body.ana { background: transparent; }
 html.js .ana main, html.js .ana .ayak { position: relative; z-index: 1; }
 html.js .sinema, html.js .sinema-sabit { background: transparent; }
-html.js .blok.zeminli { background: color-mix(in srgb, var(--zemin) 72%, transparent); }
-html.js .ayak { background: color-mix(in srgb, var(--zemin) 80%, transparent); }
+html.js .blok.zeminli { background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--akis-zemin-2) 85%, transparent) 18%, color-mix(in srgb, var(--akis-zemin-2) 85%, transparent) 82%, transparent); }
+html.js .ayak { background: color-mix(in srgb, var(--akis-zemin-2) 90%, transparent); }
+html.js .ana .ust { background: color-mix(in srgb, var(--akis-zemin) 85%, transparent); }
 
 /* Hafif ızgara zemini */
 .sinema-zemin { position: absolute; left: -20%; right: -20%; bottom: -10%; height: 55%; pointer-events: none;
@@ -76,7 +83,7 @@ body.sinemada .ust .dugme { background: #fff; border-color: #fff; color: #0b1736
   .sahne-yazi { will-change: opacity, transform; filter: none !important; }
   body.ana .ust { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
   body.sinemada .ust { background: rgba(5, 10, 25, .92) !important; }
-  body.ana:not(.sinemada) .ust { background: color-mix(in srgb, var(--kart) 96%, transparent) !important; }
+  body.ana:not(.sinemada) .ust { background: color-mix(in srgb, var(--akis-zemin) 96%, transparent) !important; }
   .sahne-yazi { top: 13%; }
   .sinema-adim { right: 12px; gap: 10px; }
   .sinema-adim i { height: 18px; } .sinema-adim i.aktif { height: 30px; }
@@ -89,11 +96,25 @@ body.sinemada .ust .dugme { background: #fff; border-color: #fff; color: #0b1736
 }
 
 /* ================= Bölümler arası geçiş sahneleri ================= */
-/* Boş, saydam bir alan: arkadaki parçacıklar burada bir görsele dönüşür, öğrenci yanında durur. */
-.gecis-bant { position: relative; height: 78vh; height: 78svh; display: flex; align-items: flex-end; justify-content: center; padding: 0 20px 7vh; pointer-events: none; }
-.gecis-bant p { margin: 0; text-align: center; font-size: clamp(24px, 3.2vw, 40px); font-weight: 800; letter-spacing: -.035em; line-height: 1.1;
-  color: var(--baslik); opacity: 0; transform: translateY(26px); will-change: opacity, transform; text-wrap: balance; }
+/* Her sahne ekrana sabitlenir (açılıştaki gibi): kaydırdıkça parçacıklar, yazı ve öğrenci AYNI ANDA oluşur,
+   kısa bir süre ekranda kalır, sonra bir sonraki bölüm gelirken dağılır. */
+.gecis-bant { position: relative; height: 175vh; pointer-events: none; }
+.gecis-ic { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: flex-end; justify-content: center; padding: 0 20px 10vh; }
+.gecis-bant p { margin: 0; text-align: center; font-size: clamp(26px, 3.4vw, 44px); font-weight: 800; letter-spacing: -.035em; line-height: 1.1;
+  color: var(--baslik); opacity: 0; transform: translateY(30px); will-change: opacity, transform; text-wrap: balance; }
 html:not(.js) .gecis-bant { display: none; }
 @media (max-width: 700px) {
-  .gecis-bant { height: 68vh; height: 68svh; padding-bottom: 6vh; }
+  .gecis-bant { height: 155vh; }
+  .gecis-ic { padding-bottom: 12vh; }
 }
+.gecis-bant[data-ton="koyu"] p { color: #fff; text-shadow: 0 0 30px rgba(127, 166, 255, .5); }
+
+/* Harf harf animasyon */
+.sn-kelime { display: inline-block; white-space: nowrap; }
+.sn-harf { display: inline-block; will-change: transform, opacity; }
+.gecis-bant p { opacity: 1; transform: none; }
+.sahne-yazi { transition: none; }
+/* başlıktaki renk geçişi her harfe ayrı uygulanır (harfler ayrı hareket ettiği için) */
+.sahne-yazi .sy-buyuk:has(.sn-harf) { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; }
+.sn-harf-gradyan { background: linear-gradient(180deg, #fff 35%, #a9c2ff); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; margin-bottom: -.08em; }
+@media (prefers-reduced-motion: reduce) { .sn-harf { will-change: auto; } }
