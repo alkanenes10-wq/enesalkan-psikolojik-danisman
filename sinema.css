@@ -7,7 +7,20 @@ body.ana { overflow-x: clip; }
     radial-gradient(120% 80% at 50% 110%, rgba(61, 111, 217, .28), transparent 60%),
     radial-gradient(90% 70% at 50% -10%, rgba(27, 47, 94, .9), transparent 70%),
     #050a19; }
-.sinema canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* Tüm sitede süren parçacık katmanı ve açılışın karanlık zemini (JS varken) */
+.parcacik { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; display: none; }
+.karanlik { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: none;
+  background:
+    radial-gradient(120% 80% at 50% 110%, rgba(61, 111, 217, .28), transparent 60%),
+    radial-gradient(90% 70% at 50% -10%, rgba(27, 47, 94, .9), transparent 70%),
+    #050a19; }
+html.js .parcacik, html.js .karanlik { display: block; }
+html.js:has(body.ana) { background: var(--kart); }
+html.js body.ana { background: transparent; }
+html.js .ana main, html.js .ana .ayak { position: relative; z-index: 1; }
+html.js .sinema, html.js .sinema-sabit { background: transparent; }
+html.js .blok.zeminli { background: color-mix(in srgb, var(--zemin) 72%, transparent); }
+html.js .ayak { background: color-mix(in srgb, var(--zemin) 80%, transparent); }
 
 /* Hafif ızgara zemini */
 .sinema-zemin { position: absolute; left: -20%; right: -20%; bottom: -10%; height: 55%; pointer-events: none;
@@ -47,10 +60,6 @@ body.ana { overflow-x: clip; }
 .sinema-ipucu span::after { content: ""; position: absolute; left: 50%; top: 7px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: #b7c5e6; animation: ipucu 1.6s ease-in-out infinite; }
 @keyframes ipucu { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { opacity: 0; } }
 
-/* Alt kenar: açık bölüme yumuşak geçiş */
-.sinema-gecis { position: absolute; left: 0; right: 0; bottom: 0; height: 18vh; pointer-events: none;
-  background: linear-gradient(to bottom, transparent, var(--kart)); opacity: var(--gecis-op, 0); }
-
 /* Sahne üstündeyken üst bar koyu temaya geçer */
 body.sinemada .ust { background: rgba(5, 10, 25, .45) !important; border-bottom-color: rgba(255, 255, 255, .08) !important; box-shadow: none !important; }
 body.sinemada .ust .marka, body.sinemada .ust .menu a { color: #dfe7f7; }
@@ -66,9 +75,7 @@ body.sinemada .ust .dugme { background: #fff; border-color: #fff; color: #0b1736
   .sinema-zemin { background-size: 44px 44px; }
 }
 
-/* Hareketi azalt: sahne tek ekran, son hali sabit */
+/* Hareketi azaltan kullanıcılar: geçişler yine kaydırmayla olur, yalnızca kendiliğinden oynayan süsler durur */
 @media (prefers-reduced-motion: reduce) {
-  .sinema { height: 100vh; height: 100svh; }
-  .sahne-yazi { transition: none; }
   .sinema-ipucu span::after { animation: none; }
 }
