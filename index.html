@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="/logo-180.png">
 <link rel="stylesheet" href="/stil.css?v=34">
 <link rel="stylesheet" href="/ana.css?v=34">
+<link rel="stylesheet" href="/sinema.css?v=1">
 </head>
 <body class="ana">
 <header class="ust">
@@ -28,6 +29,42 @@
 </header>
 
 <main>
+  <section class="sinema" id="sinema" aria-label="Tanıtım">
+    <div class="sinema-sabit">
+      <div class="sinema-zemin"></div>
+      <canvas aria-hidden="true"></canvas>
+
+      <div class="sahne-yazi">
+        <span class="sy-etiket">YKS · 12. sınıf ve mezun</span>
+        <span class="sy-buyuk">Çok çalışıyorsun ama netlerin artmıyor mu?</span>
+        <span class="sy-alt">Saatlerce masa başı, aynı denemeler, aynı sonuç.</span>
+      </div>
+      <div class="sahne-yazi">
+        <span class="sy-etiket">01 · Fark et</span>
+        <span class="sy-buyuk">Netler aylardır yerinde sayıyor.</span>
+        <span class="sy-alt">Önce neyin tıkadığını birlikte buluruz: erteleme mi, kaygı mı, yöntem mi?</span>
+      </div>
+      <div class="sahne-yazi">
+        <span class="sy-etiket">02 · Düzen kur</span>
+        <span class="sy-buyuk">Sana göre bir düzen, adım adım yükseliş.</span>
+        <span class="sy-alt">BDT temelli, uygulanabilir haftalık çalışma ve sınav anı becerileri.</span>
+      </div>
+      <div class="sahne-yazi son">
+        <span class="sy-etiket">03 · Başla</span>
+        <span class="sy-buyuk">Hazırsan, birlikte başlayalım.</span>
+        <span class="sy-alt">3 dakikalık formla durumunu gör ya da 15 dakikalık ücretsiz ön görüşme planla.</span>
+        <div class="dugmeler">
+          <a class="dugme parla" href="#formlar">Kendini değerlendir</a>
+          <a class="dugme cam" data-planla href="#">Ön görüşme planla</a>
+        </div>
+      </div>
+
+      <div class="sinema-adim" aria-hidden="true"><i class="aktif"></i><i></i><i></i><i></i></div>
+      <div class="sinema-ipucu" aria-hidden="true"><span></span>Kaydır</div>
+      <div class="sinema-gecis"></div>
+    </div>
+  </section>
+
   <section class="kh">
     <div class="kap genis kh-izgara">
       <div class="kh-sol">
@@ -293,5 +330,6 @@
 
 <script src="/formlar.js?v=34"></script>
 <script src="/ana.js?v=34"></script>
+<script src="/sinema.js?v=1"></script>
 </body>
 </html>

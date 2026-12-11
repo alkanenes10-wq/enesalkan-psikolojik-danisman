@@ -1,0 +1,74 @@
+/* ================= Sinematik açılış (kaydırmaya bağlı parçacık sahnesi) ================= */
+/* body "overflow-x: hidden" yapışkan (sticky) öğeleri bozuyordu; "clip" aynı işi bozmadan yapar */
+body.ana { overflow-x: clip; }
+.sinema { position: relative; height: 420vh; background: #050a19; color: #fff; }
+.sinema-sabit { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 50% 110%, rgba(61, 111, 217, .28), transparent 60%),
+    radial-gradient(90% 70% at 50% -10%, rgba(27, 47, 94, .9), transparent 70%),
+    #050a19; }
+.sinema canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Hafif ızgara zemini */
+.sinema-zemin { position: absolute; left: -20%; right: -20%; bottom: -10%; height: 55%; pointer-events: none;
+  background-image: linear-gradient(rgba(127, 166, 255, .13) 1px, transparent 1px), linear-gradient(90deg, rgba(127, 166, 255, .13) 1px, transparent 1px);
+  background-size: 64px 64px; transform: perspective(600px) rotateX(62deg); transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 85%); mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+  opacity: var(--zemin-op, .6); }
+
+/* Yazı katmanları */
+.sahne-yazi { position: absolute; left: 0; right: 0; top: 15%; padding: 0 24px; text-align: center; pointer-events: none;
+  opacity: 0; transform: translateY(24px); filter: blur(8px); will-change: opacity, transform, filter; }
+.sahne-yazi .sy-etiket { display: inline-block; font-size: 12.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+  color: #9fbcff; border: 1px solid rgba(159, 188, 255, .35); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px;
+  background: rgba(13, 26, 60, .55); backdrop-filter: blur(6px); }
+.sahne-yazi .sy-buyuk { display: block; font-size: clamp(32px, 5.6vw, 76px); font-weight: 800; letter-spacing: -.045em; line-height: 1.02;
+  max-width: 15ch; margin: 0 auto; text-wrap: balance;
+  background: linear-gradient(180deg, #fff 30%, #a9c2ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sahne-yazi .sy-alt { display: block; margin: 16px auto 0; max-width: 34ch; font-size: clamp(15px, 1.5vw, 19px); color: #b7c5e6; }
+
+.sahne-yazi.son { top: 50%; transform: translateY(calc(-50% + 24px)); pointer-events: none; }
+.sahne-yazi.son.gorunur { pointer-events: auto; }
+.sahne-yazi.son .dugmeler { justify-content: center; margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
+.sinema .dugme.parla { background: #fff; border-color: #fff; color: #0b1736; box-shadow: 0 0 0 6px rgba(127, 166, 255, .18), 0 0 48px rgba(127, 166, 255, .55); }
+.sinema .dugme.parla:hover { background: #e8edf7; border-color: #e8edf7; }
+.sinema .dugme.cam { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .35); color: #fff; backdrop-filter: blur(8px); }
+.sinema .dugme.cam:hover { background: rgba(255, 255, 255, .14); }
+
+/* Adım göstergesi */
+.sinema-adim { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); display: grid; gap: 14px; }
+.sinema-adim i { display: block; width: 4px; height: 26px; border-radius: 4px; background: rgba(255, 255, 255, .18); transition: background .4s, height .4s; }
+.sinema-adim i.aktif { background: #7fa6ff; height: 44px; box-shadow: 0 0 16px #7fa6ff; }
+
+/* Kaydır ipucu */
+.sinema-ipucu { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #8ea3cf; transition: opacity .4s; }
+.sinema-ipucu span { width: 22px; height: 36px; border: 2px solid rgba(142, 163, 207, .6); border-radius: 12px; position: relative; }
+.sinema-ipucu span::after { content: ""; position: absolute; left: 50%; top: 7px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: #b7c5e6; animation: ipucu 1.6s ease-in-out infinite; }
+@keyframes ipucu { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(10px); opacity: 0; } 100% { opacity: 0; } }
+
+/* Alt kenar: açık bölüme yumuşak geçiş */
+.sinema-gecis { position: absolute; left: 0; right: 0; bottom: 0; height: 18vh; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--kart)); opacity: var(--gecis-op, 0); }
+
+/* Sahne üstündeyken üst bar koyu temaya geçer */
+body.sinemada .ust { background: rgba(5, 10, 25, .45) !important; border-bottom-color: rgba(255, 255, 255, .08) !important; box-shadow: none !important; }
+body.sinemada .ust .marka, body.sinemada .ust .menu a { color: #dfe7f7; }
+body.sinemada .ust .marka small { color: #8ea3cf; }
+body.sinemada .ust .menu a::after { background: #7fa6ff; }
+body.sinemada .ust .dugme { background: #fff; border-color: #fff; color: #0b1736; box-shadow: 0 0 24px rgba(127, 166, 255, .45); }
+
+@media (max-width: 700px) {
+  .sinema { height: 380vh; }
+  .sahne-yazi { top: 13%; }
+  .sinema-adim { right: 12px; gap: 10px; }
+  .sinema-adim i { height: 18px; } .sinema-adim i.aktif { height: 30px; }
+  .sinema-zemin { background-size: 44px 44px; }
+}
+
+/* Hareketi azalt: sahne tek ekran, son hali sabit */
+@media (prefers-reduced-motion: reduce) {
+  .sinema { height: 100vh; height: 100svh; }
+  .sahne-yazi { transition: none; }
+  .sinema-ipucu span::after { animation: none; }
+}
