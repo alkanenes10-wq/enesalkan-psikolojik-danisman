@@ -69,6 +69,14 @@ body.sinemada .ust .dugme { background: #fff; border-color: #fff; color: #0b1736
 
 @media (max-width: 700px) {
   .sinema { height: 380vh; }
+  /* telefonda pahalı efektler kapalı: hareketli tuvalin üstünde arka plan bulanıklığı ve maskeli ızgara */
+  .sinema-zemin { display: none; }
+  .sahne-yazi .sy-etiket { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(13, 26, 60, .85); }
+  .sinema .dugme.cam { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(20, 34, 72, .9); }
+  .sahne-yazi { will-change: opacity, transform; filter: none !important; }
+  body.ana .ust { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  body.sinemada .ust { background: rgba(5, 10, 25, .92) !important; }
+  body.ana:not(.sinemada) .ust { background: color-mix(in srgb, var(--kart) 96%, transparent) !important; }
   .sahne-yazi { top: 13%; }
   .sinema-adim { right: 12px; gap: 10px; }
   .sinema-adim i { height: 18px; } .sinema-adim i.aktif { height: 30px; }
@@ -78,4 +86,14 @@ body.sinemada .ust .dugme { background: #fff; border-color: #fff; color: #0b1736
 /* Hareketi azaltan kullanıcılar: geçişler yine kaydırmayla olur, yalnızca kendiliğinden oynayan süsler durur */
 @media (prefers-reduced-motion: reduce) {
   .sinema-ipucu span::after { animation: none; }
+}
+
+/* ================= Bölümler arası geçiş sahneleri ================= */
+/* Boş, saydam bir alan: arkadaki parçacıklar burada bir görsele dönüşür, öğrenci yanında durur. */
+.gecis-bant { position: relative; height: 78vh; height: 78svh; display: flex; align-items: flex-end; justify-content: center; padding: 0 20px 7vh; pointer-events: none; }
+.gecis-bant p { margin: 0; text-align: center; font-size: clamp(24px, 3.2vw, 40px); font-weight: 800; letter-spacing: -.035em; line-height: 1.1;
+  color: var(--baslik); opacity: 0; transform: translateY(26px); will-change: opacity, transform; text-wrap: balance; }
+html:not(.js) .gecis-bant { display: none; }
+@media (max-width: 700px) {
+  .gecis-bant { height: 68vh; height: 68svh; padding-bottom: 6vh; }
 }
