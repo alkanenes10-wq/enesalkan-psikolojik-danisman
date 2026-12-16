@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deneme hata şablonu | Enes Alkan</title>
+<meta name="description" content="Denemedeki yanlışlarını okuma, işlem, süre ve konu eksiği olarak ayır; bu hafta tek bir adımla geri kazan.">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/logo-180.png">
+<link rel="stylesheet" href="/stil.css?v=40">
+<style>
+  .kap.sablon { max-width: 920px; }
+  .dugme.kucuk { min-height: 42px; padding: 8px 18px; font-size: 14.5px; }
+  .sablon-ust { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .turler { list-style: none; padding: 0; margin: 14px 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .turler li { background: var(--zemin); border-radius: 12px; padding: 10px 14px; font-size: 15px; }
+  .turler b { color: var(--ana); }
+  .alanlar2 { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin: 10px 0 14px; }
+  label.k { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 5px; color: var(--metin); }
+  .g { width: 100%; font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--cizgi); background: var(--kart); color: var(--metin); }
+  .g:focus { outline: none; border-color: var(--ana); }
+  .tablo-kap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th { text-align: left; font-size: 13px; color: var(--soluk); font-weight: 700; padding: 8px 6px; border-bottom: 1.5px solid var(--cizgi); }
+  td { padding: 5px 4px; border-bottom: 1px solid var(--cizgi); vertical-align: middle; }
+  td .g { padding: 8px 9px; font-size: 14.5px; }
+  .hata-tablo { min-width: 640px; }
+  .hata-tablo td:nth-child(1) { width: 72px; } .hata-tablo td:nth-child(2) { width: 170px; } .hata-tablo td:nth-child(3) { width: 150px; }
+  .sil { border: 0; background: none; color: var(--soluk); font-size: 20px; cursor: pointer; padding: 4px 8px; }
+  .satir-ekle { margin-top: 10px; }
+  .sayim { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 10px; }
+  .sayim div { background: var(--zemin); border-radius: 12px; padding: 12px; text-align: center; }
+  .sayim b { display: block; font-size: 28px; color: var(--ana); line-height: 1.1; }
+  .sayim span { font-size: 13.5px; color: var(--soluk); font-weight: 600; }
+  .sayim div.en { background: var(--ana); } .sayim div.en b, .sayim div.en span { color: #fff; }
+  .ozet { font-size: 15.5px; margin: 6px 0; }
+  .oneri-kutu { background: var(--ana-acik); border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
+  .oneri-kutu b { color: var(--ana); }
+  .adim-tablo td:first-child { font-weight: 700; color: var(--ana); width: 110px; }
+  .adim-tablo tr.secili td { background: var(--ana-acik); }
+  .karsi td .g { text-align: center; }
+  .karsi td:first-child { font-weight: 700; width: 70px; }
+  .islemler { display: grid; gap: 10px; margin-top: 20px; }
+  .not-k { font-size: 13.5px; color: var(--soluk); margin: 8px 0 0; }
+  .imza-alt { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--cizgi); font-size: 13.5px; color: var(--soluk); font-style: italic; }
+  @media (max-width: 600px) { .turler, .alanlar2 { grid-template-columns: 1fr; } .sayim { grid-template-columns: repeat(2, 1fr); } }
+  @media print {
+    @page { margin: 14mm; }
+    .ust, .alt, .islemler, .sil, .satir-ekle, .sablon-ust .dugme, .ekrana-ozel { display: none !important; }
+    body { background: #fff; color: #000; font-size: 11pt; }
+    .form-alan { padding: 0; } .panel { box-shadow: none; border: 0; padding: 0; }
+    .g { border: 0; border-bottom: 1px solid #999; border-radius: 0; padding: 3px 2px; background: none; -webkit-appearance: none; appearance: none; }
+    .hata-tablo { min-width: 0; } .tablo-kap { overflow: visible; }
+    h2 { break-after: avoid; } table, .sayim, .oneri-kutu { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="ust">
+  <div class="kap dar">
+    <a class="marka" href="/"><img src="/logo.svg" alt="" width="40" height="40"><span>Enes Alkan<small>Psk. Danışman</small></span></a>
+  </div>
+</header>
+<main class="form-alan">
+  <div class="kap sablon">
+    <div class="panel metin-sayfa">
+      <div class="sablon-ust">
+        <span class="etiket">Şablon · Denemeden sonra</span>
+        <a class="dugme ikincil kucuk" href="/deneme-hata-sablonu.pdf" download>Yazdırılabilir PDF</a>
+      </div>
+      <h1>Deneme hata şablonu</h1>
+      <p>“Ama ben bunu biliyordum” dediğin yanlışlar, genelde üç farklı hatanın üstünü örter. Bu şablon onları ayırman için.</p>
+      <p><b>Denemeden sonra:</b> Her yanlışını ve boş bıraktığın her soruyu tabloya yaz. Yanına dört türden birini seç:</p>
+      <ul class="turler">
+        <li><b>Okuma:</b> Soruyu yanlış ya da eksik okudum (ör. “değildir”i kaçırdım).</li>
+        <li><b>İşlem:</b> Yolu biliyordum ama hesapta hata yaptım.</li>
+        <li><b>Süre:</b> Acele ettim ya da süre yetmediği için boş bıraktım.</li>
+        <li><b>Konu eksiği:</b> Gerçekten bilmiyordum.</li>
+      </ul>
+      <p>Dürüst ol: “Biliyordum” diyeceğin her soru için kendine sor: <i>Bildiğim hâlde neden kaçtı?</i></p>
+
+      <h2>Hata kaydı</h2>
+      <div class="alanlar2">
+        <div><label class="k" for="deneme">Deneme</label><input class="g" id="deneme" placeholder="Örn. 3D TYT Deneme 5"></div>
+        <div><label class="k" for="tarih">Tarih</label><input class="g" id="tarih" type="date"></div>
+      </div>
+      <div class="tablo-kap">
+        <table class="hata-tablo">
+          <thead><tr><th>Soru no</th><th>Ders / konu</th><th>Hata türü</th><th>Ne oldu? (tek cümle)</th><th class="ekrana-ozel"></th></tr></thead>
+          <tbody id="satirlar"></tbody>
+        </table>
+      </div>
+      <button class="dugme ikincil kucuk satir-ekle" type="button" id="ekle">+ Satır ekle</button>
+
+      <h2>Sayım</h2>
+      <div class="sayim" id="sayim"></div>
+      <p class="ozet">En çok tekrarlanan hata türüm: <b id="encok">—</b></p>
+      <p class="ozet">“Biliyordum” dediğim yanlışların (okuma + işlem + süre) toplamı: <b id="biliyordum">0</b> soru. Bunlar, yeni bir konu çalışmadan geri kazanabileceğin sorular.</p>
+
+      <h2>Bu haftaki adımım</h2>
+      <p>En çok tekrarlanan hata türüne bak ve bu hafta sadece onunla uğraş:</p>
+      <table class="adim-tablo" id="adimlar">
+        <thead><tr><th>En sık hatan</th><th>Bu hafta deneyebileceğin adım</th></tr></thead>
+        <tbody>
+          <tr data-tur="Okuma"><td>Okuma</td><td>Her sorunun kökünü okurken “değildir”, “kesinlikle”, “yalnızca” gibi kelimelerin altını çiz. Cevabı işaretlemeden önce soruyu bir kez daha oku.</td></tr>
+          <tr data-tur="İşlem"><td>İşlem</td><td>Günde 10 soruda işlemi kontrol ederek çöz. Hata yaptığın işlem türünü (ör. işaret, kesir) not et.</td></tr>
+          <tr data-tur="Süre"><td>Süre</td><td>Denemede iki tur kullan: İlk turda emin olduğun soruları çöz, zorları işaretle geç. Kalan sürede işaretlilere dön.</td></tr>
+          <tr data-tur="Konu eksiği"><td>Konu eksiği</td><td>En çok yanlış yaptığın tek konuyu seç. Kısa bir tekrarın ardından o konudan 15–20 soru çöz.</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:12px"><label class="k" for="adim">Bu hafta tek adımım</label><input class="g" id="adim" placeholder="Bu hafta deneyeceğin tek adımı yaz"></div>
+
+      <h2>Üç denemelik karşılaştırma</h2>
+      <p>Her denemeden sonra sayımı buraya da yaz. Üç denemede hangi hata türünün azaldığını, hangisinin sürdüğünü göreceksin.</p>
+      <div class="tablo-kap">
+        <table class="karsi" style="min-width:560px">
+          <thead><tr><th>Deneme</th><th>Okuma</th><th>İşlem</th><th>Süre</th><th>Konu eksiği</th><th>O haftaki adımım</th></tr></thead>
+          <tbody id="karsi"></tbody>
+        </table>
+      </div>
+      <button class="dugme ikincil kucuk satir-ekle" type="button" id="aktar">Bu denemenin sayımını karşılaştırmaya ekle</button>
+
+      <div class="islemler">
+        <button class="dugme tam" type="button" onclick="print()">PDF olarak kaydet ya da yazdır</button>
+        <a class="dugme ikincil tam" data-dm href="#">Sonucunu WhatsApp'tan gönder</a>
+        <button class="baglanti" type="button" id="temizle">Şablonu temizle</button>
+        <p class="not-k">Yazdıkların hiçbir yere gönderilmez; yalnızca bu cihazdaki tarayıcında saklanır, böylece sonraki denemede karşılaştırmaya devam edebilirsin.</p>
+      </div>
+
+      <div class="imza-alt">Enes Alkan · Psikolojik Danışman (BDT) · Instagram: @enesalkn.pskdan<br>Netin aylardır aynı yerdeyse ücretsiz 15 dakikalık ön görüşme için: enesalkan-psikolojik-dan-man.vercel.app</div>
+    </div>
+  </div>
+</main>
+<footer class="alt">
+  <div class="kap dar"><a href="/">Ana sayfa</a> · <a href="/bilgilendirme">Bilgilendirme ve gizlilik</a></div>
+</footer>
+<script src="/formlar.js?v=40"></script>
+<script src="/ana.js?v=40"></script>
+<script>
+(function () {
+  var TURLER = ["Okuma", "İşlem", "Süre", "Konu eksiği"];
+  var ANAHTAR = "deneme-hata-sablonu";
+  var veri = { deneme: "", tarih: "", satirlar: [], adim: "", karsi: [{}, {}, {}] };
+  try { var k = localStorage.getItem(ANAHTAR); if (k) veri = Object.assign(veri, JSON.parse(k)); } catch (e) {}
+  if (!veri.satirlar.length) for (var i = 0; i < 8; i++) veri.satirlar.push({});
+  if (!veri.tarih) { var d = new Date(); veri.tarih = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+  function kaydet() { try { localStorage.setItem(ANAHTAR, JSON.stringify(veri)); } catch (e) {} }
+  function el(t, a) { var e = document.createElement(t); for (var k in (a || {})) e[k] = a[k]; return e; }
+
+  var tb = document.getElementById("satirlar");
+  function satirlariCiz() {
+    tb.innerHTML = "";
+    veri.satirlar.forEach(function (s, i) {
+      var tr = el("tr");
+      var no = el("input", { className: "g", value: s.no || "", inputMode: "numeric" });
+      var ders = el("input", { className: "g", value: s.ders || "" });
+      var tur = el("select", { className: "g" });
+      tur.appendChild(el("option", { value: "", textContent: "Seç" }));
+      TURLER.forEach(function (t) { tur.appendChild(el("option", { value: t, textContent: t, selected: s.tur === t })); });
+      var ne = el("input", { className: "g", value: s.ne || "" });
+      [["no", no], ["ders", ders], ["tur", tur], ["ne", ne]].forEach(function (p) {
+        p[1].addEventListener("input", function () { s[p[0]] = p[1].value; kaydet(); if (p[0] === "tur") hesapla(); });
+        var td = el("td"); td.appendChild(p[1]); tr.appendChild(td);
+      });
+      var sil = el("button", { className: "sil", type: "button", textContent: "×", title: "Satırı sil" });
+      sil.onclick = function () { veri.satirlar.splice(i, 1); if (!veri.satirlar.length) veri.satirlar.push({}); kaydet(); satirlariCiz(); hesapla(); };
+      var td = el("td", { className: "ekrana-ozel" }); td.appendChild(sil); tr.appendChild(td);
+      tb.appendChild(tr);
+    });
+  }
+
+  var sayilar = {};
+  function hesapla() {
+    sayilar = {}; TURLER.forEach(function (t) { sayilar[t] = 0; });
+    veri.satirlar.forEach(function (s) { if (s.tur) sayilar[s.tur]++; });
+    var max = Math.max.apply(null, TURLER.map(function (t) { return sayilar[t]; }));
+    var en = max > 0 ? TURLER.filter(function (t) { return sayilar[t] === max; }) : [];
+    var kutu = document.getElementById("sayim"); kutu.innerHTML = "";
+    TURLER.forEach(function (t) {
+      var d = el("div", { className: en.indexOf(t) > -1 ? "en" : "" });
+      d.appendChild(el("b", { textContent: sayilar[t] })); d.appendChild(el("span", { textContent: t }));
+      kutu.appendChild(d);
+    });
+    document.getElementById("encok").textContent = en.length ? en.join(", ") : "—";
+    document.getElementById("biliyordum").textContent = sayilar["Okuma"] + sayilar["İşlem"] + sayilar["Süre"];
+    document.querySelectorAll("#adimlar tbody tr").forEach(function (tr) { tr.classList.toggle("secili", en.indexOf(tr.getAttribute("data-tur")) > -1); });
+  }
+
+  var kb = document.getElementById("karsi");
+  function karsiCiz() {
+    kb.innerHTML = "";
+    veri.karsi.forEach(function (r, i) {
+      var tr = el("tr"); tr.appendChild(el("td", { textContent: i + 1 }));
+      TURLER.concat(["adim"]).forEach(function (t) {
+        var g = el("input", { className: "g", value: r[t] == null ? "" : r[t], inputMode: t === "adim" ? "text" : "numeric" });
+        g.addEventListener("input", function () { r[t] = g.value; kaydet(); });
+        var td = el("td"); td.appendChild(g); tr.appendChild(td);
+      });
+      kb.appendChild(tr);
+    });
+  }
+
+  [["deneme"], ["tarih"], ["adim"]].forEach(function (p) {
+    var g = document.getElementById(p[0]); g.value = veri[p[0]] || "";
+    g.addEventListener("input", function () { veri[p[0]] = g.value; kaydet(); });
+  });
+  document.getElementById("ekle").onclick = function () { veri.satirlar.push({}); kaydet(); satirlariCiz(); tb.lastChild.querySelector("input").focus(); };
+  document.getElementById("aktar").onclick = function () {
+    var i = veri.karsi.findIndex(function (r) { return !TURLER.some(function (t) { return r[t] !== undefined && r[t] !== ""; }); });
+    if (i < 0) { veri.karsi.push({}); i = veri.karsi.length - 1; }
+    TURLER.forEach(function (t) { veri.karsi[i][t] = String(sayilar[t]); });
+    veri.karsi[i].adim = veri.adim || "";
+    kaydet(); karsiCiz();
+  };
+  document.getElementById("temizle").onclick = function () {
+    if (!confirm("Şablondaki tüm yazdıkların silinsin mi?")) return;
+    try { localStorage.removeItem(ANAHTAR); } catch (e) {}
+    location.reload();
+  };
+  satirlariCiz(); karsiCiz(); hesapla();
+})();
+</script>
+</body>
+</html>

@@ -392,3 +392,11 @@ html.akici { scroll-behavior: auto; }
 .betik-cta p { margin: 0; color: var(--soluk); font-size: 15px; }
 .betik-cta p b { display: block; font-size: 18px; color: var(--baslik); margin-bottom: 2px; }
 .betik-cta .orta-dugme { margin-top: 16px; }
+
+/* ---- Şablonlar ---- */
+.sablon-izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 380px)); justify-content: center; gap: 18px; margin-top: 28px; }
+.sablon-kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 20px; padding: 24px; box-shadow: 0 6px 0 var(--cizgi), 0 18px 30px rgba(11, 23, 54, .06); display: flex; flex-direction: column; }
+.sablon-kart .s-etiket { align-self: flex-start; font-size: 12.5px; font-weight: 700; color: var(--ana); background: var(--ana-acik); padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
+.sablon-kart h3 { font-size: 20px; margin: 0 0 6px; color: var(--baslik); }
+.sablon-kart p { color: var(--soluk); font-size: 15px; margin: 0 0 18px; flex: 1; }
+.s-dugmeler { display: flex; gap: 10px; flex-wrap: wrap; }
