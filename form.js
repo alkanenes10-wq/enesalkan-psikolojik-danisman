@@ -150,7 +150,7 @@
       kutu.appendChild(el("p", "alan-aciklama", "Çubuk uzadıkça o alanda daha çok zorlanıyorsun."));
       ort.forEach(function (o) {
         var satir = el("div", "alan");
-        satir.appendChild(el("span", "alan-ad", o.alan.ad));
+        satir.appendChild(el("span", "alan-isim", o.alan.ad));
         var cb = el("div", "alan-cubuk");
         var ci = el("i");
         ci.style.width = Math.round(((o.deger - 1) / (n - 1)) * 100) + "%";

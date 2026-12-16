@@ -43,7 +43,7 @@
     d.name = "form";
     if (n === 0) d.open = true;
     var su = document.createElement("summary");
-    var ad = document.createElement("span"); ad.className = "f-ad"; ad.textContent = f.baslik;
+    var ad = document.createElement("span"); ad.className = "f-isim"; ad.textContent = f.baslik;
     var bilgi = document.createElement("small"); bilgi.textContent = f.maddeler.length + " soru · " + f.sure;
     su.appendChild(ad); su.appendChild(bilgi);
     var ic = document.createElement("div"); ic.className = "f-ic";
@@ -86,7 +86,7 @@
     var halka = el("span", "h-halka");
     halka.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (IKON[f.slug] || '<circle cx="12" cy="12" r="7"/>') + '</svg>';
     a.appendChild(halka);
-    a.appendChild(el("span", "h-ad", f.baslik));
+    a.appendChild(el("span", "h-isim", f.baslik));
     serit.appendChild(a);
   });
 
