@@ -20,6 +20,21 @@
 
   document.querySelectorAll("[data-yil]").forEach(function (s) { s.textContent = "© " + new Date().getFullYear(); });
 
+  // Şablon kartları (ana sayfa ve /sablonlar)
+  document.querySelectorAll("[data-sablonlar]").forEach(function (kutu) {
+    (window.SABLONLAR || []).forEach(function (t) {
+      var k = document.createElement("div"); k.className = "sablon-kart";
+      k.innerHTML = '<span class="s-etiket"></span><h3></h3><p></p><div class="s-dugmeler"></div>';
+      k.querySelector(".s-etiket").textContent = t.etiket || "Şablon";
+      k.querySelector("h3").textContent = t.baslik;
+      k.querySelector("p").textContent = t.aciklama;
+      var d = k.querySelector(".s-dugmeler");
+      if (t.sayfa) { var a = document.createElement("a"); a.className = "dugme d3 kucuk"; a.href = t.sayfa; a.textContent = "Ekranda doldur"; d.appendChild(a); }
+      if (t.pdf) { var b = document.createElement("a"); b.className = "dugme ikincil kucuk"; b.href = t.pdf; b.setAttribute("download", ""); b.textContent = "PDF indir"; d.appendChild(b); }
+      kutu.appendChild(k);
+    });
+  });
+
   var liste = document.getElementById("form-listesi");
   if (!liste) return;
   liste.className = "sss form-akordeon";

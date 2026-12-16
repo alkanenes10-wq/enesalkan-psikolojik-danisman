@@ -400,3 +400,14 @@ html.akici { scroll-behavior: auto; }
 .sablon-kart h3 { font-size: 20px; margin: 0 0 6px; color: var(--baslik); }
 .sablon-kart p { color: var(--soluk); font-size: 15px; margin: 0 0 18px; flex: 1; }
 .s-dugmeler { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.ust-sablon { display: none; }
+@media (max-width: 980px) {
+  .ust-sablon { display: inline-flex; margin-left: auto; margin-right: 12px; font-weight: 700; font-size: 14.5px; color: var(--ana); text-decoration: none; }
+}
+@media (max-width: 400px) { .ust-sablon { margin-right: 8px; font-size: 13.5px; } }
+@media (max-width: 560px) {
+  .ana .ust .dugme.kucuk { white-space: nowrap; padding: 8px 14px; font-size: 13.5px; min-height: 40px; }
+  .ana .ust .marka span { white-space: nowrap; }
+}
+@media (max-width: 430px) { .ana .ust .marka span { display: none; } }

@@ -19,6 +19,18 @@ window.SITE = {
   yorumlar: []               // örnek: { metin: "...", kim: "A. K., mezun öğrenci" }
 };
 
+/* Öğrencilerle paylaşılan şablonlar. Yeni şablon eklemek için bir blok kopyalayın.
+   sayfa: ekranda doldurulan sayfanın adresi (yoksa boş bırakın), pdf: indirilen PDF dosyasının adı */
+window.SABLONLAR = [
+  {
+    etiket: "Denemeden sonra",
+    baslik: "Deneme hata şablonu",
+    aciklama: "Yanlışlarını okuma, işlem, süre ve konu eksiği olarak ayır; “biliyordum” dediğin soruları bu hafta tek bir adımla geri kazan.",
+    sayfa: "/deneme-hata",
+    pdf: "/deneme-hata-sablonu.pdf"
+  }
+];
+
 /* Tüm formlarda ortak kullanılan 1-5 yanıt seçenekleri */
 var SECENEKLER_UYUM = [
   "Bana hiç uymuyor",
